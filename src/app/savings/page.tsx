@@ -5,7 +5,7 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import { Suspense } from 'react'
 import Header from '@/components/layout/Header'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
+import { NumericInput } from '@/components/ui/numeric-input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
@@ -92,15 +92,13 @@ function SavingsContent() {
               <div className="space-y-2">
                 <Label>월 납입금</Label>
                 <div className="flex gap-2">
-                  <Input
-                    type="number"
+                  <NumericInput
                     value={monthlyAmount}
-                    onChange={(e) => setMonthlyAmount(Number(e.target.value))}
-                    min={0}
+                    onChange={setMonthlyAmount}
+                    placeholder="500,000"
                   />
                   <span className="flex items-center text-sm text-muted-foreground">원</span>
                 </div>
-                <p className="text-xs text-muted-foreground">{formatCurrency(monthlyAmount)}</p>
               </div>
 
               <div className="space-y-2">
@@ -115,13 +113,11 @@ function SavingsContent() {
                   value={[annualRate]}
                   onValueChange={([v]) => setAnnualRate(v)}
                 />
-                <Input
-                  type="number"
+                <NumericInput
                   value={annualRate}
-                  onChange={(e) => setAnnualRate(Number(e.target.value))}
-                  min={0}
-                  max={100}
-                  step={0.1}
+                  onChange={setAnnualRate}
+                  allowDecimal
+                  placeholder="3.5"
                 />
               </div>
 

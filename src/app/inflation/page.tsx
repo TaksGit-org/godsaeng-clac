@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Header from '@/components/layout/Header'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
+import { NumericInput } from '@/components/ui/numeric-input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
@@ -61,12 +61,11 @@ export default function InflationPage() {
             <CardContent className="space-y-5">
               <div className="space-y-2">
                 <Label>현재 금액</Label>
-                <Input
-                  type="number"
+                <NumericInput
                   value={presentValue}
-                  onChange={(e) => setPresentValue(Number(e.target.value))}
+                  onChange={setPresentValue}
+                  placeholder="1,000,000"
                 />
-                <p className="text-xs text-muted-foreground">{formatCurrency(presentValue)}</p>
               </div>
 
               <div className="space-y-2">

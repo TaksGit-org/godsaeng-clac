@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Header from '@/components/layout/Header'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
+import { NumericInput } from '@/components/ui/numeric-input'
 import { Label } from '@/components/ui/label'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -21,9 +22,8 @@ const CURRENCIES = [
 ]
 
 function IncomeTaxTab() {
-  const [income, setIncome] = useState('')
-  const incomeNum = parseFloat(income) || 0
-  const result = calcIncomeTax(incomeNum)
+  const [income, setIncome] = useState(0)
+  const result = calcIncomeTax(income)
 
   return (
     <div className="space-y-6 pt-4">
@@ -35,16 +35,15 @@ function IncomeTaxTab() {
           <div className="space-y-2">
             <Label>연 소득 (만원)</Label>
             <div className="flex gap-2 items-center">
-              <Input
-                type="number"
-                placeholder="예: 4000"
+              <NumericInput
                 value={income}
-                onChange={(e) => setIncome(e.target.value)}
+                onChange={setIncome}
+                placeholder="4,000"
               />
               <span className="text-sm text-muted-foreground whitespace-nowrap">만원</span>
             </div>
-            {incomeNum > 0 && (
-              <p className="text-xs text-muted-foreground">{formatCurrency(incomeNum * 10000)}</p>
+            {income > 0 && (
+              <p className="text-xs text-muted-foreground">{formatCurrency(income * 10000)}</p>
             )}
           </div>
           <p className="text-xs text-muted-foreground">
@@ -53,7 +52,7 @@ function IncomeTaxTab() {
         </CardContent>
       </Card>
 
-      {incomeNum > 0 && (
+      {income > 0 && (
         <Card className="border-amber-200 dark:border-amber-900">
           <CardHeader>
             <CardTitle className="text-base">세금 추정</CardTitle>
@@ -61,7 +60,7 @@ function IncomeTaxTab() {
           <CardContent className="space-y-3">
             <div className="flex justify-between">
               <span className="text-sm text-muted-foreground">연 소득</span>
-              <span className="font-semibold">{incomeNum.toLocaleString()}만원</span>
+              <span className="font-semibold">{income.toLocaleString()}만원</span>
             </div>
             <div className="flex justify-between">
               <span className="text-sm text-muted-foreground">근로소득세 (추정)</span>
@@ -82,7 +81,7 @@ function IncomeTaxTab() {
             <div className="border-t pt-3 flex justify-between">
               <span className="text-sm text-muted-foreground">세후 연 소득 (추정)</span>
               <span className="text-lg font-bold text-emerald-500">
-                {formatCurrency(incomeNum * 10000 - result.totalTax)}
+                {formatCurrency(income * 10000 - result.totalTax)}
               </span>
             </div>
           </CardContent>
@@ -93,14 +92,11 @@ function IncomeTaxTab() {
 }
 
 function ExchangeTab() {
-  const [amount, setAmount] = useState('')
+  const [amount, setAmount] = useState(0)
   const [fromCurrency, setFromCurrency] = useState('USD')
-  const [exchangeRate, setExchangeRate] = useState('')
+  const [exchangeRate, setExchangeRate] = useState(0)
 
-  const amountNum = parseFloat(amount) || 0
-  const rateNum = parseFloat(exchangeRate) || 0
-  const result = amountNum > 0 && rateNum > 0 ? amountNum * rateNum : null
-  const reverseResult = amountNum > 0 && rateNum > 0 ? amountNum / rateNum : null
+  const result = amount > 0 && exchangeRate > 0 ? amount * exchangeRate : null
 
   return (
     <div className="space-y-6 pt-4">
@@ -125,22 +121,22 @@ function ExchangeTab() {
             </div>
             <div className="space-y-2">
               <Label>환율 (원/{fromCurrency})</Label>
-              <Input
-                type="number"
-                placeholder="예: 1350"
+              <NumericInput
                 value={exchangeRate}
-                onChange={(e) => setExchangeRate(e.target.value)}
+                onChange={setExchangeRate}
+                allowDecimal
+                placeholder="1,350"
               />
             </div>
           </div>
 
           <div className="space-y-2">
             <Label>금액 ({fromCurrency})</Label>
-            <Input
-              type="number"
-              placeholder="예: 100"
+            <NumericInput
               value={amount}
-              onChange={(e) => setAmount(e.target.value)}
+              onChange={setAmount}
+              allowDecimal
+              placeholder="100"
             />
           </div>
         </CardContent>
@@ -153,16 +149,16 @@ function ExchangeTab() {
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="flex justify-between">
-              <span className="text-sm text-muted-foreground">{amountNum.toLocaleString()} {fromCurrency}</span>
+              <span className="text-sm text-muted-foreground">{amount.toLocaleString()} {fromCurrency}</span>
               <span className="text-lg font-bold text-blue-500">{formatCurrency(Math.round(result))}</span>
             </div>
             <div className="border-t pt-3 flex justify-between">
               <span className="text-sm text-muted-foreground">1 {fromCurrency}</span>
-              <span className="font-semibold">{formatCurrency(rateNum)}</span>
+              <span className="font-semibold">{formatCurrency(exchangeRate)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-sm text-muted-foreground">1만원</span>
-              <span className="font-semibold">{(10000 / rateNum).toFixed(4)} {fromCurrency}</span>
+              <span className="font-semibold">{(10000 / exchangeRate).toFixed(4)} {fromCurrency}</span>
             </div>
           </CardContent>
         </Card>

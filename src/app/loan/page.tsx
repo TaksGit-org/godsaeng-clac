@@ -4,7 +4,7 @@ import { useState, useCallback, useEffect, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import Header from '@/components/layout/Header'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
+import { NumericInput } from '@/components/ui/numeric-input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
@@ -97,13 +97,11 @@ function LoanContent() {
             <CardContent className="space-y-5">
               <div className="space-y-2">
                 <Label>대출 금액</Label>
-                <Input
-                  type="number"
+                <NumericInput
                   value={principal}
-                  onChange={(e) => setPrincipal(Number(e.target.value))}
-                  min={0}
+                  onChange={setPrincipal}
+                  placeholder="100,000,000"
                 />
-                <p className="text-xs text-muted-foreground">{formatCurrency(principal)}</p>
               </div>
 
               <div className="space-y-2">
@@ -118,12 +116,11 @@ function LoanContent() {
                   value={[annualRate]}
                   onValueChange={([v]) => setAnnualRate(v)}
                 />
-                <Input
-                  type="number"
+                <NumericInput
                   value={annualRate}
-                  onChange={(e) => setAnnualRate(Number(e.target.value))}
-                  min={0}
-                  step={0.1}
+                  onChange={setAnnualRate}
+                  allowDecimal
+                  placeholder="4.0"
                 />
               </div>
 
